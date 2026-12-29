@@ -1,0 +1,418 @@
+/* ---------------------------------------------------------------------------
+   详情页
+--------------------------------------------------------------------------- */
+
+.detail {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* 放大并模糊的封面做背景 */
+.detail-backdrop-img {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(70px) saturate(1.5);
+  opacity: 0.42;
+  transform: translateZ(0);
+}
+
+.detail-backdrop-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 15% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(11, 11, 16, 0.2) 0%, rgba(11, 11, 16, 0.75) 45%, var(--bg) 100%);
+}
+
+.detail-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px 0;
+}
+
+.detail-topbar .btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.detail-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+  max-width: 1160px;
+  padding: 28px 32px 8px;
+}
+
+.detail-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1a1a24;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 40px 80px -30px rgba(0, 0, 0, 0.95),
+    0 30px 90px -40px var(--accent);
+}
+
+.detail-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.detail-cover.is-zoomable {
+  cursor: zoom-in;
+}
+
+.detail-cover.is-hidden,
+.gallery-tile.is-hidden {
+  visibility: hidden;
+}
+
+.detail-cover-hint,
+.gallery-tile-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: rgba(12, 12, 18, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 200ms,
+    transform 260ms var(--ease-out);
+  z-index: 2;
+}
+
+.detail-cover:hover .detail-cover-hint,
+.gallery-tile:hover .gallery-tile-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.detail-info {
+  padding-top: 18px;
+  min-width: 0;
+}
+
+.detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  user-select: text;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+
+.detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.detail-score {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--star);
+  text-shadow: 0 0 24px rgba(255, 194, 61, 0.35);
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  color: #ffd98a;
+  background: rgba(255, 194, 61, 0.12);
+  border: 1px solid rgba(255, 194, 61, 0.22);
+}
+
+.detail-label.is-muted {
+  color: var(--text-3);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.detail-meta {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.detail-review {
+  position: relative;
+  margin-top: 28px;
+  padding: 20px 24px 20px 26px;
+  max-width: 760px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(243, 243, 247, 0.86);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  cursor: text;
+}
+
+.detail-review::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+
+.detail-review-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  color: var(--text-3);
+  border: 1px dashed var(--line-strong);
+  transition:
+    color 160ms,
+    border-color 160ms,
+    background-color 160ms;
+}
+
+.detail-review-empty:hover {
+  color: var(--text-2);
+  border-color: rgba(160, 148, 255, 0.5);
+  background: rgba(124, 108, 255, 0.06);
+}
+
+.detail-section {
+  max-width: 1160px;
+  padding: 40px 32px 48px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.section-count {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 99px;
+  color: var(--text-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* 等高行截图墙 */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gallery-row {
+  display: flex;
+}
+
+.gallery-tile {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: zoom-in;
+  box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.8);
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 600ms var(--ease-out),
+    opacity 420ms var(--ease-out);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.045);
+}
+
+.gallery-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.gallery-empty {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 30px 20px;
+  border-radius: var(--radius-lg);
+  color: var(--text-3);
+  border: 1px dashed var(--line-strong);
+  transition:
+    color 160ms,
+    border-color 160ms,
+    background-color 160ms;
+}
+
+.gallery-empty span {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.gallery-empty small {
+  font-size: 12px;
+}
+
+.gallery-empty:hover {
+  border-color: rgba(160, 148, 255, 0.5);
+  background: rgba(124, 108, 255, 0.06);
+}
+
+/* ---------------------------------------------------------------------------
+   灯箱
+--------------------------------------------------------------------------- */
+
+.lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(6, 6, 10, 0.9);
+  backdrop-filter: blur(14px);
+  cursor: zoom-out;
+}
+
+.lightbox-frame {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+  cursor: default;
+}
+
+.lightbox-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lightbox-chrome > * {
+  pointer-events: auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-prev {
+  left: 24px;
+}
+
+.lightbox-next {
+  right: 24px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-counter span {
+  color: var(--text-3);
+  font-weight: 500;
+}
