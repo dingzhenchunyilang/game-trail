@@ -25,10 +25,12 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const isPresent = useIsPresent();
   const confirmRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
+  // 危险操作默认聚焦「取消」，避免顺手按回车就删掉了
   useEffect(() => {
-    confirmRef.current?.focus();
-  }, []);
+    (tone === 'danger' ? cancelRef : confirmRef).current?.focus();
+  }, [tone]);
 
   useKeyLayer((event) => {
     if (event.key === 'Escape') onCancel();
@@ -59,7 +61,7 @@ export function ConfirmDialog({
         <h3 className="dialog-title">{title}</h3>
         {message && <div className="dialog-message">{message}</div>}
         <div className="dialog-actions">
-          <button className="btn btn-ghost" onClick={onCancel}>
+          <button ref={cancelRef} className="btn btn-ghost" onClick={onCancel}>
             {cancelText}
           </button>
           <button

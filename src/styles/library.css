@@ -387,7 +387,9 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
+/* 定位后才能画在悬停光晕（绝对定位）的上面，否则文字会被光晕染色 */
 .card-meta {
+  position: relative;
   margin-top: 12px;
   padding: 0 2px;
 }

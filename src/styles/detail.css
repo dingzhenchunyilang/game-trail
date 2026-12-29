@@ -43,16 +43,29 @@
   scrollbar-gutter: stable;
 }
 
+/* 返回、编辑、删除按钮在滚动时保持可见；栏本身不拦截点击 */
 .detail-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 14px 32px 0;
+  pointer-events: none;
+}
+
+.detail-topbar > * {
+  pointer-events: auto;
 }
 
 .detail-topbar .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
+  background: rgba(22, 22, 30, 0.55);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.detail-topbar .btn-ghost:not(.btn-danger):hover:not(:disabled) {
+  background: rgba(40, 40, 54, 0.7);
 }
 
 .detail-actions {
