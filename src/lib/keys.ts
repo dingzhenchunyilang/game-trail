@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useRef } from 'react';
 
 type Handler = (event: KeyboardEvent) => void;
 
@@ -39,6 +39,7 @@ export function isTyping(event: KeyboardEvent): boolean {
   return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
 }
 
-export function isMod(event: KeyboardEvent | ReactKeyboardEvent): boolean {
+/** Ctrl（macOS 上是 Cmd）是否按下；键盘、鼠标、滚轮事件都适用 */
+export function isMod(event: { ctrlKey: boolean; metaKey: boolean }): boolean {
   return event.ctrlKey || event.metaKey;
 }
