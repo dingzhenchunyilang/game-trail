@@ -20,8 +20,6 @@ import { StarInput } from './Stars';
 interface DraftImage {
   key: string;
   preview: string;
-  /** preview 是否是自己创建的 object URL，需要释放 */
-  ownsPreview: boolean;
   existing: ImageRef | null;
   processed: ProcessedImage | null;
   status: 'processing' | 'ready' | 'error';
@@ -51,7 +49,6 @@ export function GameEditor({ game, files, onClose, onSaved }: GameEditorProps) {
     (image: ImageRef): DraftImage => ({
       key: image.file,
       preview: backend.imageUrl(image.thumb),
-      ownsPreview: false,
       existing: image,
       processed: null,
       status: 'ready',
@@ -92,13 +89,19 @@ export function GameEditor({ game, files, onClose, onSaved }: GameEditorProps) {
       const draft: DraftImage = {
         key: uid(),
         preview,
-        ownsPreview: true,
         existing: null,
         processed: null,
         status: 'processing',
       };
       processImage(file, kind).then(
-        (processed) => patch(draft.key, { processed, status: 'ready' }),
+        (processed) => {
+          // 处理完成后预览改用缩略图，释放原图占用的内存
+          const thumb = URL.createObjectURL(processed.thumb.blob);
+          created.current.add(thumb);
+          URL.revokeObjectURL(preview);
+          created.current.delete(preview);
+          patch(draft.key, { processed, status: 'ready', preview: thumb });
+        },
         (error) => patch(draft.key, { status: 'error', error: errorMessage(error) }),
       );
       return draft;

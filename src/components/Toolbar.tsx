@@ -50,14 +50,16 @@ export function Toolbar(props: ToolbarProps) {
         <h1>游戏库</h1>
         <AnimatePresence mode="wait" initial={false}>
           <motion.p
-            key={filtering ? 'filter' : 'total'}
+            key={total === 0 ? 'empty' : filtering ? 'filter' : 'total'}
             className="toolbar-subtitle"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.16 }}
           >
-            {filtering ? (
+            {total === 0 ? (
+              '开始记录你玩过的游戏'
+            ) : filtering ? (
               <>
                 找到 <b>{shown}</b> 款
               </>
@@ -77,76 +79,80 @@ export function Toolbar(props: ToolbarProps) {
       </div>
 
       <div className="toolbar-actions">
-        <label className={`search${query ? ' has-value' : ''}`}>
-          <IconSearch size={16} />
-          <input
-            ref={searchRef}
-            value={query}
-            onChange={(e) => onQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                e.stopPropagation();
-                if (query) onQuery('');
-                else e.currentTarget.blur();
-              }
-            }}
-            placeholder="搜索名称或评价"
-            spellCheck={false}
-          />
-          <AnimatePresence>
-            {query ? (
-              <motion.button
-                className="search-clear"
-                onClick={() => {
-                  onQuery('');
-                  searchRef.current?.focus();
+        {total > 0 && (
+          <>
+            <label className={`search${query ? ' has-value' : ''}`}>
+              <IconSearch size={16} />
+              <input
+                ref={searchRef}
+                value={query}
+                onChange={(e) => onQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    e.stopPropagation();
+                    if (query) onQuery('');
+                    else e.currentTarget.blur();
+                  }
                 }}
-                aria-label="清空搜索"
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.6 }}
-                transition={{ duration: 0.14 }}
-              >
-                <IconClose size={12} />
-              </motion.button>
-            ) : (
-              <motion.kbd
-                className="search-kbd"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.14 }}
-              >
-                Ctrl F
-              </motion.kbd>
-            )}
-          </AnimatePresence>
-        </label>
+                placeholder="搜索名称或评价"
+                spellCheck={false}
+              />
+              <AnimatePresence>
+                {query ? (
+                  <motion.button
+                    className="search-clear"
+                    onClick={() => {
+                      onQuery('');
+                      searchRef.current?.focus();
+                    }}
+                    aria-label="清空搜索"
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.6 }}
+                    transition={{ duration: 0.14 }}
+                  >
+                    <IconClose size={12} />
+                  </motion.button>
+                ) : (
+                  <motion.kbd
+                    className="search-kbd"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.14 }}
+                  >
+                    Ctrl F
+                  </motion.kbd>
+                )}
+              </AnimatePresence>
+            </label>
 
-        <SortMenu value={sort} onChange={onSort} />
+            <SortMenu value={sort} onChange={onSort} />
 
-        <div className="segmented" role="radiogroup" aria-label="卡片大小">
-          {DENSITIES.map(({ key, label, Icon }) => (
-            <button
-              key={key}
-              role="radio"
-              aria-checked={density === key}
-              className={`segmented-item${density === key ? ' is-active' : ''}`}
-              onClick={() => onDensity(key)}
-              title={label}
-              aria-label={label}
-            >
-              {density === key && (
-                <motion.span
-                  layoutId="density-pill"
-                  className="segmented-pill"
-                  transition={{ type: 'spring', stiffness: 500, damping: 36 }}
-                />
-              )}
-              <Icon size={15} />
-            </button>
-          ))}
-        </div>
+            <div className="segmented" role="radiogroup" aria-label="卡片大小">
+              {DENSITIES.map(({ key, label, Icon }) => (
+                <button
+                  key={key}
+                  role="radio"
+                  aria-checked={density === key}
+                  className={`segmented-item${density === key ? ' is-active' : ''}`}
+                  onClick={() => onDensity(key)}
+                  title={label}
+                  aria-label={label}
+                >
+                  {density === key && (
+                    <motion.span
+                      layoutId="density-pill"
+                      className="segmented-pill"
+                      transition={{ type: 'spring', stiffness: 500, damping: 36 }}
+                    />
+                  )}
+                  <Icon size={15} />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         <motion.button
           className="btn btn-primary"

@@ -60,8 +60,28 @@ async function encode(bitmap: ImageBitmap, maxSide: number, quality: number): Pr
   }
 }
 
+// 一次拖进很多张大图时，同时解码会占用大量内存；限制为两张并行处理
+const MAX_PARALLEL = 2;
+let running = 0;
+const waiting: (() => void)[] = [];
+
+async function withSlot<T>(task: () => Promise<T>): Promise<T> {
+  if (running >= MAX_PARALLEL) await new Promise<void>((resolve) => waiting.push(resolve));
+  running += 1;
+  try {
+    return await task();
+  } finally {
+    running -= 1;
+    waiting.shift()?.();
+  }
+}
+
 /** 解码、缩放并压缩一张图片，同时提取主色调 */
-export async function processImage(source: Blob, kind: ImageKind): Promise<ProcessedImage> {
+export function processImage(source: Blob, kind: ImageKind): Promise<ProcessedImage> {
+  return withSlot(() => processNow(source, kind));
+}
+
+async function processNow(source: Blob, kind: ImageKind): Promise<ProcessedImage> {
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(source);
