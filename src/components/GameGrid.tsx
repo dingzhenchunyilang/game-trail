@@ -4,7 +4,12 @@ import { cssVars } from '../lib/format';
 import type { Density, Game } from '../lib/types';
 import { GameCard } from './GameCard';
 
-export const CARD_MIN_WIDTH: Record<Density, number> = { compact: 148, cozy: 188, large: 244 };
+/** 卡片最小宽度和间距：1280 宽的窗口里分别是 8 / 6 / 5 列 */
+const DENSITY_LAYOUT: Record<Density, { min: number; gapX: number; gapY: number }> = {
+  compact: { min: 128, gapX: 18, gapY: 22 },
+  cozy: { min: 168, gapX: 22, gapY: 28 },
+  large: { min: 220, gapX: 26, gapY: 32 },
+};
 
 interface GameGridProps {
   games: Game[];
@@ -36,7 +41,14 @@ export const GameGrid = memo(function GameGrid({
   }, []);
 
   return (
-    <div className="grid" style={cssVars({ '--card-min': `${CARD_MIN_WIDTH[density]}px` })}>
+    <div
+      className="grid"
+      style={cssVars({
+        '--card-min': `${DENSITY_LAYOUT[density].min}px`,
+        '--gap-x': `${DENSITY_LAYOUT[density].gapX}px`,
+        '--gap-y': `${DENSITY_LAYOUT[density].gapY}px`,
+      })}
+    >
       <AnimatePresence mode="popLayout">
         {games.map((game, index) => {
           const delay = firstPaint.current ? Math.min(index, 24) * 0.035 : 0;

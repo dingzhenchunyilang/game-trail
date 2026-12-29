@@ -10,9 +10,9 @@ export function CoverPlaceholder({ name }: { name: string }) {
     <div
       className="cover-placeholder"
       style={{
-        background: `radial-gradient(120% 80% at 20% 10%, hsl(${hue} 70% 46% / 0.9), transparent 60%),
-          radial-gradient(90% 70% at 90% 100%, hsl(${(hue + 50) % 360} 80% 50% / 0.7), transparent 65%),
-          linear-gradient(160deg, hsl(${hue} 45% 18%), hsl(${(hue + 30) % 360} 50% 9%))`,
+        background: `radial-gradient(120% 80% at 20% 10%, hsl(${hue} 55% 42% / 0.85), transparent 60%),
+          radial-gradient(90% 70% at 90% 100%, hsl(${(hue + 50) % 360} 60% 46% / 0.55), transparent 65%),
+          linear-gradient(160deg, hsl(${hue} 40% 17%), hsl(${(hue + 30) % 360} 45% 9%))`,
       }}
     >
       <span className="cover-placeholder-glyph">{firstGlyph(name)}</span>

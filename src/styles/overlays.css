@@ -19,7 +19,7 @@
 .modal-backdrop,
 .dialog-backdrop {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--titlebar-h)) 0 0;
   background: rgba(5, 5, 9, 0.62);
   backdrop-filter: blur(6px);
 }
@@ -147,6 +147,10 @@
 
 .input:hover {
   border-color: var(--line-strong);
+}
+
+.input:focus-visible {
+  outline: none;
 }
 
 .input:focus {

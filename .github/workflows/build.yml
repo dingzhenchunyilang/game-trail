@@ -26,7 +26,7 @@ jobs:
           node-version: 22
 
       - name: 安装依赖
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: 类型检查
         run: npm run typecheck
@@ -61,7 +61,7 @@ jobs:
           workspaces: './src-tauri -> target'
 
       - name: 安装依赖
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: 打包
         run: npm run tauri build

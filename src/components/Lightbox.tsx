@@ -106,12 +106,9 @@ export function Lightbox({ items, index, onIndex, sourceRect, onClosed }: Lightb
   const opening = isFirst && box && area ? flipFrom(sourceRect(index), box, area.rect) : null;
 
   return (
-    <motion.div
+    <div
       ref={rootRef}
       className="lightbox"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: closing ? 0 : 1 }}
-      transition={{ duration: closing ? 0.28 : 0.24 }}
       onClick={close}
       onWheel={(event) => {
         // 滚轮翻页：每次滚动只翻一张
@@ -121,6 +118,13 @@ export function Lightbox({ items, index, onIndex, sourceRect, onClosed }: Lightb
         go(event.deltaY > 0 ? 1 : -1);
       }}
     >
+      {/* 背景单独做淡入淡出：图片飞回缩略图的过程中要保持完全不透明 */}
+      <motion.div
+        className="lightbox-backdrop"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: closing ? 0 : 1 }}
+        transition={{ duration: closing ? 0.3 : 0.24 }}
+      />
       {box && (
         <AnimatePresence initial custom={direction}>
           <motion.div
@@ -200,6 +204,6 @@ export function Lightbox({ items, index, onIndex, sourceRect, onClosed }: Lightb
           </>
         )}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }

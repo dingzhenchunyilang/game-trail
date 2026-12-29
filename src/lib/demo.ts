@@ -162,10 +162,8 @@ function paint(width: number, height: number, hue: number, seed: number, title?:
     ctx.font = `800 ${Math.round(width * 0.1)}px "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif`;
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
     ctx.shadowBlur = 24;
-    const lines =
-      title.length > 7
-        ? [title.slice(0, Math.ceil(title.length / 2)), title.slice(Math.ceil(title.length / 2))]
-        : [title];
+    const cut = title.includes('：') ? title.indexOf('：') + 1 : Math.ceil(title.length / 2);
+    const lines = title.length > 7 ? [title.slice(0, cut), title.slice(cut)] : [title];
     lines.forEach((line, i) => ctx.fillText(line, width / 2, height * 0.8 + i * width * 0.12, width * 0.86));
   }
 

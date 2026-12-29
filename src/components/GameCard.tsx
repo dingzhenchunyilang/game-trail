@@ -29,7 +29,7 @@ export const GameCard = memo(function GameCard({ game, onOpen, onMenu }: GameCar
   const rotateY = useSpring(0, tiltSpring);
   const glareX = useMotionValue(50);
   const glareY = useMotionValue(30);
-  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.38), rgba(255,255,255,0.08) 28%, transparent 58%)`;
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.24), rgba(255,255,255,0.06) 30%, transparent 62%)`;
   const accent = accentOf(game);
 
   const onPointerMove = (event: PointerEvent) => {
@@ -91,6 +91,7 @@ export const GameCard = memo(function GameCard({ game, onOpen, onMenu }: GameCar
           whileTap={{ scale: 0.985 }}
           transition={{ type: 'spring', stiffness: 380, damping: 26 }}
         >
+          {/* 阴影、描边、高光都在这个元素里，打开详情时跟着封面一起飞 */}
           <motion.div
             layoutId={`cover-${game.id}`}
             className="card-cover"
@@ -98,9 +99,9 @@ export const GameCard = memo(function GameCard({ game, onOpen, onMenu }: GameCar
             transition={coverFlight}
           >
             <CoverArt cover={game.cover} name={game.name} />
+            <motion.div className="card-glare" style={{ background: glare }} aria-hidden="true" />
+            <div className="card-edge" aria-hidden="true" />
           </motion.div>
-          <motion.div className="card-glare" style={{ background: glare }} aria-hidden="true" />
-          <div className="card-edge" aria-hidden="true" />
         </motion.div>
       </div>
       <div className="card-meta">
